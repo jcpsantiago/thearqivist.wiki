@@ -9,11 +9,18 @@
 We must check that every Slack request meets some criteria, in this order:
 
 1. Is it a thread?
+* If no, and the user is requesting saving a thread, show a modal informing the user the action is only possible in message threads
+
 2. Is it a private channel?
+* The Arqivist can't save a private channel, without being in the channel first, so the user must be asked to invite the bot first. We should also _warn_ the user that they are potentially making a private channel public in Confluence/backup destination.
+
 3. Is The Arqivist a member of the channel?
+* The Arqivist must be a member to get access to the messages. We can add the bot via the API (won't work in private channels).
+
 4. Is the channel already in Confluence?
+* If the channel/thread is already in Confluence we should inform the user and ask if they want to overwrite/append etc
+
 5. Happy path :)
 
-This order is important, because these steps are dependent on each other.
-In addition, the user will have to do different actions depending on which check failed (except `is it a thread?`, which should inform the user they can only save _message threads_ when using the "Save thread" action).
+This order is important, because some steps are dependent on each other.
 
